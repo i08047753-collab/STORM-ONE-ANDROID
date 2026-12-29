@@ -1,7 +1,7 @@
-
 package com.storm.one
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.os.Bundle
 import android.content.Intent
 import android.net.Uri
@@ -9,7 +9,6 @@ import android.graphics.*
 import android.view.*
 import android.widget.*
 import android.graphics.drawable.GradientDrawable
-import kotlin.math.*
 
 class MainActivity : Activity() {
 
@@ -39,7 +38,7 @@ class MainActivity : Activity() {
 
         val title = TextView(this).apply {
             text = "STORM ONE"
-            textColor = green
+            setTextColor(green)
             textSize = 25f
             gravity = Gravity.CENTER
             letterSpacing = 0.16f
@@ -48,7 +47,7 @@ class MainActivity : Activity() {
 
         val subtitle = TextView(this).apply {
             text = "COMMAND CENTER"
-            textColor = Color.LTGRAY
+            setTextColor(Color.LTGRAY)
             textSize = 10f
             gravity = Gravity.CENTER
             letterSpacing = 0.2f
@@ -60,7 +59,7 @@ class MainActivity : Activity() {
             setHintTextColor(Color.GRAY)
             setTextColor(Color.WHITE)
             textSize = 15f
-            singleLine = true
+            setSingleLine(true)
             setPadding(18, 12, 18, 12)
             background = rounded(0xCC102C24.toInt(), 24)
         }
@@ -71,9 +70,7 @@ class MainActivity : Activity() {
 
         search.setOnEditorActionListener { _, _, _ ->
             val query = search.text.toString().trim()
-            if (query.isNotEmpty()) {
-                openWeb(query)
-            }
+            if (query.isNotEmpty()) openWeb(query)
             true
         }
 
@@ -167,14 +164,11 @@ class MainActivity : Activity() {
         val url = if (query.startsWith("http")) {
             query
         } else {
-            "https://www.google.com/search?q=" +
-                Uri.encode(query)
+            "https://www.google.com/search?q=" + Uri.encode(query)
         }
 
         try {
-            startActivity(
-                Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            )
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (_: Exception) {
             showMessage("No browser available.")
         }
@@ -207,9 +201,7 @@ class MainActivity : Activity() {
             .show()
     }
 
-    private class G9Face(context: android.content.Context) :
-        View(context) {
-
+    private class G9Face(context: android.content.Context) : View(context) {
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
         override fun onDraw(canvas: Canvas) {
@@ -244,9 +236,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private class CommandRoom(context: android.content.Context) :
-        View(context) {
-
+    private class CommandRoom(context: android.content.Context) : View(context) {
         private val p = Paint(Paint.ANTI_ALIAS_FLAG)
 
         override fun onDraw(canvas: Canvas) {
@@ -293,29 +283,19 @@ class MainActivity : Activity() {
                 canvas.drawLine(0f, y, w, y, p)
             }
 
-            drawScreen(canvas, w * 0.08f, h * 0.12f,
-                w * 0.32f, h * 0.24f)
-            drawScreen(canvas, w * 0.68f, h * 0.12f,
-                w * 0.92f, h * 0.24f)
-            drawScreen(canvas, w * 0.08f, h * 0.75f,
-                w * 0.32f, h * 0.87f)
-            drawScreen(canvas, w * 0.68f, h * 0.75f,
-                w * 0.92f, h * 0.87f)
+            drawScreen(canvas, w * 0.08f, h * 0.12f, w * 0.32f, h * 0.24f)
+            drawScreen(canvas, w * 0.68f, h * 0.12f, w * 0.92f, h * 0.24f)
+            drawScreen(canvas, w * 0.08f, h * 0.75f, w * 0.32f, h * 0.87f)
+            drawScreen(canvas, w * 0.68f, h * 0.75f, w * 0.92f, h * 0.87f)
 
             p.color = 0x4430DFA5
-            canvas.drawCircle(
-                w / 2, h * 0.12f, w * 0.19f, p
-            )
+            canvas.drawCircle(w / 2, h * 0.12f, w * 0.19f, p)
 
             p.color = 0x7730DFA5
             p.style = Paint.Style.STROKE
             p.strokeWidth = 1.5f
-            canvas.drawCircle(
-                w / 2, h * 0.12f, w * 0.19f, p
-            )
-            canvas.drawCircle(
-                w / 2, h * 0.12f, w * 0.14f, p
-            )
+            canvas.drawCircle(w / 2, h * 0.12f, w * 0.19f, p)
+            canvas.drawCircle(w / 2, h * 0.12f, w * 0.14f, p)
             p.style = Paint.Style.FILL
         }
 
@@ -324,16 +304,12 @@ class MainActivity : Activity() {
             l: Float, t: Float, r: Float, b: Float
         ) {
             p.color = 0xAA09251D.toInt()
-            canvas.drawRoundRect(
-                l, t, r, b, 12f, 12f, p
-            )
+            canvas.drawRoundRect(l, t, r, b, 12f, 12f, p)
 
             p.color = 0x7730DFA5
             p.style = Paint.Style.STROKE
             p.strokeWidth = 1f
-            canvas.drawRoundRect(
-                l, t, r, b, 12f, 12f, p
-            )
+            canvas.drawRoundRect(l, t, r, b, 12f, 12f, p)
             p.style = Paint.Style.FILL
         }
     }
