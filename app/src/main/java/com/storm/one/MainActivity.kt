@@ -27,7 +27,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             setPadding(28, 28, 28, 28)
-            setBackgroundColor(background)
+           setBackgroundColor(this@MainActivity.background)
         }
 
         val title = TextView(this).apply {
